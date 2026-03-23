@@ -1,0 +1,714 @@
+---
+title: "Describing Discrete Data: From Counts to Distributions"
+author: "<br><br><span style='font-size:25px;'><strong>Lesley Chapman Hannah, Ph.D., M.S.</strong></span><br>College of Graduate Studies<br>Northeast Ohio Medical University"
+
+format: pptx
+
+execute:
+  echo: true
+  warning: false
+  message: false
+---
+
+```{r, echo=FALSE}
+library(tidyverse)
+library(scales)
+```
+
+### Workflow for Describing Data
+
+::: {style="font-size:0.68em"}
+-   describing data before analysis involves a sequence of steps :
+
+    1.  define the observational unit\
+    2.  identify and categorize variables\
+    3.  determine appropriate summaries\
+    4.  represent distributions using probability\
+    5.  select visualizations aligned to the data structure
+
+-   steps align numerical summaries and graphical displays reflect how the data were recorded and help describe what the values represent
+:::
+
+------------------------------------------------------------------------
+
+### Workflow and Descriptive Interpretation
+
+::: {style="font-size:0.68em"}
+-   descriptive statistics translates observed data into structured representations of variability across a defined set of observational units
+
+Each step in the workflow defines a component of that structure:
+
+-   `observational unit`: determines what one recorded value represents within the study design\
+-   `variable type`: defines how values are encoded (category membership, ordered level, or event count)\
+-   `summary`: quantifies how observed values are distributed across the sample\
+-   `probability representation`: expresses that distribution as relative frequency across possible outcomes\
+-   `visualization`: encodes the distribution in a form that preserves scale, structure, and comparability
+
+Components together define a descriptive result \[i.e.: frequency distribution describes how often discrete event totals occur\]
+:::
+
+------------------------------------------------------------------------
+
+### Define the Observational Unit
+
+::: {style="font-size:0.67em"}
+Observational unit is the entity represented by one row of data
+
+Examples of biomedical observational units include:
+
+-   one patient encounter\
+-   one tumor specimen\
+-   one genomic region\
+-   one laboratory isolate\
+-   one follow-up visit
+:::
+
+------------------------------------------------------------------------
+
+### Identify and Categorize Variables
+
+::: {style="font-size:0.67em"}
+After the observational unit is established, four common variable structures are considered:
+
+-   binary variables: two possible outcomes\
+-   categorical variables: multiple unordered groups\
+-   ordinal variables: ordered levels\
+-   discrete variables: integer event totals
+
+the form of each variable helps determine the type of summary used to describe the data
+:::
+
+------------------------------------------------------------------------
+
+### Determine the Best Summary
+
+::: {style="font-size:0.67em"}
+-   different variable types require different summaries:
+
+    -   `binary variables` : described with counts and proportions\
+    -   `categorical variables` : described with counts and proportions across classes\
+    -   `ordinal variables` : described with ordered counts, ordered proportions, and cumulative proportions\
+    -   `discrete variables` : described with frequency distributions across integer values
+:::
+
+------------------------------------------------------------------------
+
+### Distributions as a represenation of data structure
+
+::: {style="font-size:0.67em"}
+-   distributions describe how observed values are organized across a sample
+
+-   one of the first steps in descriptive statistical analysis involves summarizing how values are distributed across observational units
+
+-   counts, proportions, and frequency tables are used to represent this distribution without altering the underlying data
+
+The form of the distribution depends on how the variable takes values:
+
+-   **binary variables**\
+    → distribution over two outcomes (Bernoulli structure)\
+    → described by counts and a single proportion
+
+-   **categorical variables (nominal)**\
+    → distribution across multiple unordered classes (multinomial structure)\
+    → described by counts and proportions across categories
+
+-   **ordinal variables**\
+    → distribution across ordered levels\
+    → described by level-specific probabilities and cumulative probabilities $P(X \le x)$
+
+-   **discrete count variables**\
+    → distribution over integer values (probability mass function)\
+    → described by frequency distributions across observed counts
+:::
+
+------------------------------------------------------------------------
+
+### Distributions as a represenation of data structure
+
+::: {style="font-size:0.67em"}
+-   distributions differ in how values are structured:
+
+    -   whether outcomes are **limited or numerous**\
+    -   whether values are **ordered or unordered**\
+    -   whether values represent **labels or quantities**\
+    -   whether comparisons are made by **group, rank, or count**
+
+-   structural properties determine:
+
+    -   what comparisons are meaningful\
+    -   how patterns in the data can be described\
+    -   how variation is expressed across the sample
+:::
+
+------------------------------------------------------------------------
+
+### Probability Quantifies the Observed Distribution
+
+::: {style="font-size:0.67em"}
+Review: probability assigns numerical values to the distribution by expressing how frequently each outcome occurs
+
+For a sample of size $n$:
+
+$$
+P(X = x) \approx \frac{n_x}{n}
+$$
+
+-   defines the probability of value $x$ as the proportion of observational units with that value
+
+Where:
+
+-   $X$ : variable\
+
+-   $x$ : one observed value\
+
+-   $n_x$ : count of that value\
+
+-   $n$ : total number of observations
+
+-   probability provides a scale for quantifying how observations are allocated across that structure
+:::
+
+------------------------------------------------------------------------
+
+### Probability Across Variable Types
+
+::: {style="font-size:0.67em"}
+Probability provides a numerical scale, but its interpretation depends on the variable:
+
+-   **binary variables** $\rightarrow$ probability describes the fraction of observations in one of two outcomes
+
+-   **categorical variables** $\rightarrow$ probability describes the fraction of observations in each group
+
+-   **ordinal variables** $\rightarrow$ probability describes the fraction of observations at each level and supports accumulation across ordered levels
+
+-   **discrete variables** $\rightarrow$ probability describes how often each count value occurs
+:::
+
+------------------------------------------------------------------------
+
+### Visualizations align with Data Structure
+
+::: {style="font-size:0.67em"}
+-   plots are chosen to match the structure of the variable
+
+    -   `binary variables`: bar plot of proportions\
+    -   `categorical variables`: bar plot across categories\
+    -   `ordinal variables`: ordered bar plot and cumulative proportion display\
+    -   `discrete variables`: bar plot of the frequency distribution or empirical probability mass function
+:::
+
+------------------------------------------------------------------------
+
+### Example Research Question
+
+::: {style="font-size:0.64em"}
+**Background**: You are working on a study that follows patients presenting to outpatient clinics with acute respiratory symptoms. At each visit, clinicians record key features of presentation and management to support both clinical decision-making and population-level surveillance.
+
+The primary objectives of the study are:
+
+-   describe how frequently antibiotic escalation occurs across visits\
+-   characterize the types of specimens collected for diagnostic testing\
+-   summarize the distribution of symptom severity at presentation\
+-   quantify the number of symptoms reported at intake
+
+Each record in the dataset corresponds to a single patient visit with multiple clinical features to be evaluated within the same observational framework
+
+The variables in this study span multiple data structures:
+
+-   **binary outcome** \[antibiotic escalation\]\
+-   **categorical clinical variable** \[specimen source\]\
+-   **ordinal severity assessment** \[symptom severity level\]\
+-   **discrete count** \[number of symptoms\]
+:::
+
+------------------------------------------------------------------------
+
+### Explore Example Dataset
+
+::: {style="font-size:0.60em"}
+```{r, echo=FALSE}
+set.seed(412)
+
+clinic_visits <- tibble(
+  visit_id = sprintf("VIS%03d", 1:180),
+  antibiotic_escalation = sample(
+    c("No", "Yes"),
+    size = 180,
+    replace = TRUE,
+    prob = c(0.62, 0.38)
+  ),
+  specimen_source = sample(
+    c("Nasal swab", "Sputum", "Saliva", "No specimen"),
+    size = 180,
+    replace = TRUE,
+    prob = c(0.34, 0.28, 0.22, 0.16)
+  ),
+  symptom_severity = sample(
+    c("Mild", "Moderate", "Severe", "Critical"),
+    size = 180,
+    replace = TRUE,
+    prob = c(0.29, 0.37, 0.24, 0.10)
+  ),
+  symptom_count = sample(
+    0:7,
+    size = 180,
+    replace = TRUE,
+    prob = c(0.04, 0.09, 0.15, 0.22, 0.19, 0.15, 0.10, 0.06)
+  )
+) |>
+  mutate(
+    antibiotic_escalation = factor(antibiotic_escalation, levels = c("No", "Yes")),
+    specimen_source = factor(specimen_source),
+    symptom_severity = factor(
+      symptom_severity,
+      levels = c("Mild", "Moderate", "Severe", "Critical"),
+      ordered = TRUE
+    )
+  )
+```
+
+```{r}
+head(clinic_visits)
+```
+
+Each row is one patient visit and relfects the following:\
+
+-   `antibiotic_escalation` : binary\
+-   `specimen_source` : categorical nominal\
+-   `symptom_severity` : ordinal\
+-   `symptom_count` : discrete
+:::
+
+------------------------------------------------------------------------
+
+### Explore Example Dataset
+
+::: {style="font-size:0.60em"}
+```{r, echo=FALSE}
+library(tidyverse)
+library(knitr)
+
+variable_set <- tibble(
+  variable = c("antibiotic_escalation", "specimen_source", "symptom_severity", "symptom_count"),
+  variable_type = c("Binary", "Categorical nominal", "Ordinal", "Discrete count"),
+  what_one_value_means = c(
+    "Whether escalation occurred during the visit",
+    "Which specimen source was recorded",
+    "Severity rank assigned by the clinician",
+    "Number of symptoms reported at intake"
+  ),
+  primary_summary = c(
+    "Counts and proportions",
+    "Counts and proportions",
+    "Ordered counts, proportions, cumulative proportions",
+    "Frequency distribution and empirical probabilities"
+  ),
+  primary_plot = c(
+    "Bar plot",
+    "Bar plot",
+    "Ordered bar plot or cumulative proportion plot",
+    "Bar plot across integer counts"
+  )
+)
+
+table <- kable(
+  variable_set,
+  align = "lllll",
+  col.names = c(
+    "Variable",
+    "Type",
+    "Meaning of One Value",
+    "Primary Summary",
+    "Primary Plot"
+  )
+)
+```
+
+```{r}
+table
+```
+:::
+
+------------------------------------------------------------------------
+
+## Binary Variable
+
+::: {style="font-size:0.66em"}
+Question:
+
+> What proportion of visits required antibiotic escalation?
+
+Data variable: `antibiotic_escalation` : binary two-outcome variable: count for each outcome and a proportion for each outcome
+:::
+
+------------------------------------------------------------------------
+
+### Binary Variable: Counts and Proportions
+
+::: {style="font-size:0.60em"}
+```{r}
+binary_summary <- clinic_visits |>
+  count(antibiotic_escalation) |>
+  mutate(prop = n / sum(n))
+
+binary_summary
+```
+
+-   `count()` function from `dplyr` computes the number of visits in each escalation category
+-   `mutate(prop = n / sum(n))` line converts counts into sample proportions
+-   `prop` column is a probability distribution over the two possible outcomes
+-   count : number of visits within each outcome
+-   proportion : fraction of visits in each outcome
+:::
+
+------------------------------------------------------------------------
+
+## Binary Variable Formula
+
+::: {style="font-size:0.66em"}
+For a binary outcome, the proportion of visits with escalation is:
+
+$$
+\hat{p} = \frac{y}{n}
+$$
+
+-   formula defines the estimated probability of escalation as the number of visits with escalation divided by the total number of observed visits
+
+Where:
+
+-   $\hat{p}$ $\rightarrow$ sample proportion\
+-   $y$ $\rightarrow$ number of visits with escalation\
+-   $n$ $\rightarrow$ total number of visits
+:::
+
+------------------------------------------------------------------------
+
+### Binary Variable Plot
+
+::: {style="font-size:0.60em"}
+```{r}
+ggplot(binary_summary, aes(x = antibiotic_escalation, y = prop)) +
+  geom_col(width = 0.65) +
+  scale_y_continuous(labels = percent_format(), limits = c(0, 1)) +
+  labs(
+    title = "Antibiotic Escalation Across Patient Visits",
+    x = "Escalation recorded during visit",
+    y = "Sample proportion"
+  ) +
+  theme_bw()
+```
+
+**Interpretation**
+
+-   variable has two categories $\rightarrow$ plot shows how the sample is divided across the two possible outcomes
+-   bar heights represent empirical probabilities
+:::
+
+------------------------------------------------------------------------
+
+## Categorical Variable Example: Why Counts Alone Are Not Enough
+
+::: {style="font-size:0.66em"}
+Question:
+
+> How are visits distributed across the recorded specimen sources?
+
+Data variable:
+
+`specimen_source` : categorical nominal variable
+
+descriptive summaries are need to show the fraction of observed visits belongs in each category
+:::
+
+------------------------------------------------------------------------
+
+## Categorical Variable
+
+::: {style="font-size:0.60em"}
+```{r}
+categorical_summary <- clinic_visits |>
+  count(specimen_source) |>
+  mutate(prop = n / sum(n)) |>
+  arrange(desc(prop))
+
+categorical_summary
+```
+
+-   summary of distributions across several unordered groups
+-   proportions are shown across all possible categories
+-   table summarizes how the sample is partitioned across several nominal groups
+:::
+
+------------------------------------------------------------------------
+
+### Categorical Variable Probability Structure
+
+::: {style="font-size:0.66em"}
+For a categorical variable with $K$ categories, the probabilities satisfy:
+
+$$
+\sum_{k=1}^{K} P(X = k) = 1
+$$
+
+Where:
+
+-   $K$ $\rightarrow$ total number of categories\
+-   $P(X = k)$ $\rightarrow$ probability of category $k$\
+-   summation adds the category probabilities across the full set of possible outcomes
+-   probabilities across all mutually exclusive categories sum to one
+:::
+
+------------------------------------------------------------------------
+
+## Categorical Variable Plot
+
+::: {style="font-size:0.60em"}
+```{r}
+ggplot(categorical_summary, aes(x = reorder(specimen_source, prop), y = prop)) +
+  geom_col(width = 0.7) +
+  coord_flip() +
+  scale_y_continuous(labels = percent_format()) +
+  labs(
+    title = "Distribution of Recorded Specimen Sources",
+    x = "Specimen source",
+    y = "Sample proportion"
+  ) +
+  theme_bw()
+```
+
+-   plot shows how patient visits are distributed across specimen sources, with each bar representing the proportion of visits in each category
+
+-   nasal swab : most frequently recorded specimen \[\~32%\]
+
+-   saliva : common \[\~30%\]
+
+-   sputum: occurs less frequently \[\~25%\]
+
+-   no specimen : least common \[\~12%\]
+
+-   values in the plot represent a categorical \[nominal\] distribution
+
+-   plot summarizes how observational units \[patient visits\] are allocated across groups
+:::
+
+------------------------------------------------------------------------
+
+## Ordinal Variable Example: Desplay Ranking
+
+::: {style="font-size:0.66em"}
+Question:
+
+> How are visits distributed across increasing levels of symptom severity?
+
+symptom severity levels:
+
+Mild Moderate Severe Critical
+
+data summary :
+
+-   retains ordering of categories
+-   represent how observations accumulate across that ordered scale
+-   allows for interpretation of where the sample concentrates along the severity gradient
+:::
+
+------------------------------------------------------------------------
+
+## Ordinal Variable Example: Ordered Counts, Proportions, and Cumulative Proportions
+
+::: {style="font-size:0.60em"}
+```{r}
+ordinal_summary <- clinic_visits |>
+  count(symptom_severity) |>
+  mutate(
+    prop = n / sum(n),
+    cum_prop = cumsum(prop)
+  )
+
+ordinal_summary
+```
+
+-   table summarizes how patient visits are distributed across ordered levels of symptom severity
+
+-   `prop`: fraction of all visits that occur at a specific severity level
+
+    -   Mild (0.267) → 26.7% of visits are mild
+    -   Moderate (0.378) → 37.8% of visits are moderate
+    -   Severe (0.25) → 25.0% of visits are severe
+    -   Critical (0.106) → 10.6% of visits are critical
+
+-   `cum_prop`: proportion of visits at or below a given severity level
+
+    -   Mild (0.267) → 26.7% of visits are mild or less
+    -   Moderate (0.644) → 64.4% of visits are moderate or less
+    -   Severe (0.894) → 89.4% of visits are severe or less
+    -   Critical (1.00) → 100% of visits are accounted for
+:::
+
+------------------------------------------------------------------------
+
+### Ordinal Variable Formula
+
+::: {style="font-size:0.66em"}
+For an ordinal variable, the cumulative probability at level $x$ is:
+
+$$
+P(X \le x) = \sum_{k \le x} P(X = k)
+$$
+
+formula defines the probability of being at or below level $x$ as the sum of the probabilities of all ordered levels up to and including $x$
+
+Where:
+
+-   $X$ $\rightarrow$ the ordinal variable\
+-   $x$ $\rightarrow$ one ordered level\
+-   $P(X = k)$ $\rightarrow$ probability at level $k$\
+-   summation accumulates probability through the ordered scale
+:::
+
+------------------------------------------------------------------------
+
+### Ordinal Variable Plot: Distribution Across Ordered Levels
+
+::: {style="font-size:0.60em"}
+```{r}
+ggplot(ordinal_summary, aes(x = symptom_severity, y = prop)) +
+  geom_col(width = 0.7) +
+  scale_y_continuous(labels = percent_format()) +
+  labs(
+    title = "Symptom Severity Across Ordered Clinical Levels",
+    x = "Symptom severity",
+    y = "Sample proportion"
+  ) +
+  theme_bw()
+```
+
+**Interpretation**
+
+-   bars represent the proportion of visits assigned to that severity level
+
+-   bar plot : probability assigned to each severity level
+
+-   summarizes how observational units (patient visits) are distributed across a ranked scale and proportions of the following sum to 1:
+
+    -   Mild (0.267) → 26.7% of visits are mild
+    -   Moderate (0.378) → 37.8% of visits are moderate
+    -   Severe (0.25) → 25.0% of visits are severe
+    -   Critical (0.106) → 10.6% of visits are critical
+:::
+
+------------------------------------------------------------------------
+
+### Discrete Variable Example: Frequency Distribution
+
+::: {style="font-size:0.66em"}
+Question:
+
+> How often does each reported symptom count occur across visits?
+
+-   discrete variables take integer values - values represent event totals recorded within one visit
+-   `symptom_count` : discrete outcome, where each value is an integer count of symptoms observed during a single visit
+:::
+
+------------------------------------------------------------------------
+
+## Discrete Variable Example: Frequency Distribution and Empirical Probabilities
+
+::: {style="font-size:0.60em"}
+```{r}
+discrete_summary <- clinic_visits |>
+  count(symptom_count) |>
+  complete(symptom_count = 0:7, fill = list(n = 0)) |>
+  arrange(symptom_count) |>
+  mutate(prob = n / sum(n))
+
+discrete_summary
+```
+
+**Interpretation** - table represents the probability distribution of symptom counts, where each probability quantifies how often a specific count occurs across visits - `count(symptom_count)`: number of visits observed at each symptom count - `complete()`: function accounts for all possible count values from 0 through 7 - frequency distribution $\rightarrow$ describes how counts are distributed across integer values
+
+Example(s):
+
+-   `symptom_count = 3` → 40 visits with exactly 3 symptoms
+-   `symptom_count = 4` → 38 visits with exactly 4 symptoms
+-   `P(X = 3) = 0.222` → 22.2% of visits have exactly 3 symptoms
+-   `P(X = 4) = 0.211` → 21.1% of visits have exactly 4 symptoms
+:::
+
+------------------------------------------------------------------------
+
+### Discrete Variable Formula
+
+::: {style="font-size:0.66em"}
+For a discrete variable, the empirical probability mass at count $x$ is:
+
+$$
+P(X = x) \approx \frac{n_x}{n}
+$$
+
+formula defines the sample probability of observing exactly count $x$ as the number of visits with that count divided by the total number of visits
+
+Where:
+
+-   $X$ $\rightarrow$ discrete count variable\
+-   $x$ $\rightarrow$ one integer count value\
+-   $n_x$ $\rightarrow$ number of visits with count $x$\
+-   $n$ $\rightarrow$ total number of visits
+:::
+
+------------------------------------------------------------------------
+
+### Discrete Variable Plot
+
+::: {style="font-size:0.60em"}
+```{r}
+ggplot(discrete_summary, aes(x = factor(symptom_count), y = prob)) +
+  geom_col(width = 0.7) +
+  scale_y_continuous(labels = percent_format()) +
+  labs(
+    title = "Empirical Distribution of Symptom Counts",
+    x = "Number of symptoms reported",
+    y = "Sample proportion"
+  ) +
+  theme_bw()
+```
+
+**Interpretation**
+
+-   plot shows how patient visits are distributed across discrete symptom counts, with each bar representing the probability of observing a specific count value
+-   full set of visits is distributed across discrete symptom counts from 0 to 7
+-   most common counts are 3 and 4 symptoms \[\~22% each\]
+-   moderate counts (2, 5) occur with lower frequency \[\~12–15%\]
+-   very low (0–1) and higher counts (6–7) are less common \[\~4–10%\]
+:::
+
+------------------------------------------------------------------------
+
+## Summary
+
+::: {style="font-size:0.68em"}
+Discrete descriptive statistics characterize how observational units are distributed across distinct values
+
+-   each observation contributes one value to the distribution\
+-   values may represent outcomes, categories, ordered levels, or counts
+
+Across discrete variable types:
+
+-   `binary variables` : divide observations between two outcomes\
+-   `categorical variables`: partition observations across groups\
+-   `ordinal variables`: organize observations along a ranked scale\
+-   `discrete count variables`: quantify how often each integer value occurs
+
+Descriptive summaries translate these observed values into:
+
+-   counts and proportions\
+-   ordered or cumulative representations
+-   empirical distributions over observed values
+
+Probability provides a numerical scale for these summaries:
+
+$$
+P(X = x) \approx \frac{n_x}{n}
+$$
+
+-   plots display how observations are allocated across values while preserving the structure of the variable
+:::
